@@ -1,0 +1,366 @@
+/* ==========================
+   Fichier: styles.css
+   Organisation générale
+========================== */
+
+/* ==========================
+   Structure générale
+========================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    width: 100%; /* Prend toute la largeur de la fenêtre */
+    box-sizing: border-box;
+}
+
+
+header {
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%; /* Prend toute la largeur de la fenêtre */
+    box-sizing: border-box;
+}
+
+main{
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    min-height: 60vh;
+}
+.main {
+    background: #fff; 
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08); 
+    border-radius: 16px; 
+    padding: 2.5rem 2rem; 
+    max-width: 600px; width: 100%; 
+    text-align: center;
+}
+.main h1 {
+    background: linear-gradient(90deg, #4b6cb7, #182848); 
+    color: #fff; 
+    padding: 1rem; 
+    border-radius: 10px; 
+    font-size: 2.2rem; 
+    margin-bottom: 1.5rem; 
+    letter-spacing: 1px;
+}
+.main p {
+    font-size: 1.15rem; 
+    color: #333; 
+    margin-bottom: 2rem;
+}
+/* ==========================
+   NAVBAR
+========================== */
+.navbar {
+  width: 100%;
+  background: linear-gradient(90deg, #4b6cb7, #182848);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 0.8rem 1.5rem;
+  position: relative;
+}
+
+
+/* Logo / titre */
+.navbar-acceuil {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.3s;
+}
+.navbar-acceuil:hover {
+  color: #ffd700;
+}
+
+/* Liens */
+.nav-item ul {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-item li {
+  display: flex;
+  align-items: center;
+}
+.nav-link {
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: color 0.3s, background 0.3s, transform 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav-link:hover {
+  color: #ffd700;
+  background: rgba(255,215,0,0.08);
+  transform: scale(1.05);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 900px) {
+  .navbar .w-100 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* bouton burger visible */
+  .navbar-toggler {
+    display: block;
+  }
+
+  /* menu caché par défaut */
+  .nav-item {
+    display: none;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  /* menu visible quand "active" */
+  .nav-item.active {
+    display: block;
+    animation: slideDown 0.3s ease-in-out;
+  }
+
+  /* liens en colonne */
+  .nav-item ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .nav-item li {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+}
+
+/* Animation ouverture menu */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+   
+
+/* ==========================
+   Tableaux 
+========================== */
+
+.agent-table {
+  
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+  margin-top: 20px;
+  background-color: #eaf0fa;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(75,108,183,0.13);
+}
+
+.agent-table th, .agent-table td {
+  padding: 14px 18px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-table th {
+  background-color: #182848;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #4b6cb7;
+}
+
+.agent-table tr:nth-child(even) {
+  background-color: #f7f9fc;
+}
+
+.agent-table tr:hover {
+  background-color: #dbe6fa;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #4b6cb7;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #dce1f0;
+    cursor: pointer;
+    
+}
+
+
+/* ==========================
+   Boutons
+========================== */
+
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #4b6cb7;
+  color: #fff;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.18s;
+  outline: none;
+  box-shadow: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:hover, .btn:focus {
+  background: #182848;
+  color: #ffd700;
+  transform: scale(1.04);
+}
+
+/* Icône dans le bouton (optionnel) */
+.btn i {
+  margin-right: 6px;
+  font-size: 1.1em;
+  vertical-align: middle;
+}
+
+.confirm-btn {
+  padding: 10px 24px;
+  margin: 8px 12px 0 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+            }
+.confirm-btn.yes {
+  background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+  color: #fff;
+            }
+.confirm-btn.yes:hover {
+  background: linear-gradient(90deg, #c0392b 0%, #e74c3c 100%);
+            }
+.confirm-btn.no {
+  background: linear-gradient(90deg, #27ae60 0%, #16a085 100%);
+   color: #fff;
+            }
+.confirm-btn.no:hover {
+  background: linear-gradient(90deg, #16a085 0%, #27ae60 100%);
+            }
+/* ==========================
+   Formulaires
+========================== */
+form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #4b6cb7;
+    outline: none;
+    box-shadow: 0 0 8px rgba(75,108,183,0.3);
+}
+
+form input[type="submit"] {
+    background: #4b6cb7;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+form input[type="submit"]:hover {
+    background: #182848;
+    transform: scale(1.05);
+}
+
+
+
+
+/* ==========================
+   Pied de page (footer)
+========================== */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    color: #fff;
+    margin-top: 50px;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
